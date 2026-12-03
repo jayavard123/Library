@@ -1,0 +1,70 @@
+<div class="container">
+  <header class="top-bar">
+    <div>
+      <h1>Neighbourhood Library</h1>
+      <p class="subtitle" *ngIf="session.currentUser() as user">
+        Signed in as <strong>{{ user.name }}</strong> &middot;
+        <span class="role-pill" [class.role-librarian]="user.role === 'librarian'">
+          {{ user.role | titlecase }}
+        </span>
+      </p>
+    </div>
+
+    <div class="user-switcher">
+      <label for="userSelect">Mock User:</label>
+      <select
+        id="userSelect"
+        [ngModel]="session.selectedUserId()"
+        (ngModelChange)="onUserChange($event)"
+      >
+        <option *ngFor="let user of session.users()" [value]="user.id">
+          {{ user.name }} ({{ user.role }})
+        </option>
+      </select>
+      <button type="button" class="secondary-btn" (click)="session.resetSeedData()">
+        Reset Seed Data
+      </button>
+    </div>
+  </header>
+
+  <!-- Role-scoped navigation -->
+  <nav class="role-nav" *ngIf="session.currentUser()">
+    <ng-container *ngIf="session.isMember()">
+      <a routerLink="/catalogue" routerLinkActive="active-tab" class="nav-tab">
+        Catalogue
+      </a>
+      <a routerLink="/my-books" routerLinkActive="active-tab" class="nav-tab">
+        My Borrowed Books
+        <span class="nav-count">{{ session.activeLoansCount() }}/{{ maxActiveLoans }}</span>
+        <span class="nav-overdue-dot" *ngIf="session.overdueLoansCount() > 0">
+          {{ session.overdueLoansCount() }} overdue
+        </span>
+      </a>
+    </ng-container>
+
+    <ng-container *ngIf="session.isLibrarian()">
+      <a routerLink="/librarian/loans" routerLinkActive="active-tab" class="nav-tab">
+        All Active Loans
+        <span class="nav-count">{{ session.activeLoansCount() }}</span>
+        <span class="nav-overdue-dot" *ngIf="session.overdueLoansCount() > 0">
+          {{ session.overdueLoansCount() }} overdue
+        </span>
+      </a>
+      <a routerLink="/librarian/catalogue" routerLinkActive="active-tab" class="nav-tab">
+        Manage Catalogue
+      </a>
+    </ng-container>
+  </nav>
+
+  <div class="alert success" *ngIf="session.feedbackMessage()">
+    {{ session.feedbackMessage() }}
+  </div>
+  <div class="alert error" *ngIf="session.errorMessage()">
+    {{ session.errorMessage() }}
+  </div>
+  <div class="loading" *ngIf="session.loading()">Loading...</div>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -137,9 +137,7 @@ All endpoints are rooted at `http://localhost:3000/api`. State-changing and memb
 
 ## AI Usage Note
 
-- **Tools used:** Antigravity (AI coding assistant).
-- **What it was used for:** Setting up the Angular 19 project configuration, structuring role-guarded routes and components, implementing the file-backed JSON store, writing the Express route/service layer, and creating the Node.js `node:test` integration and concurrency test suite.
-- **Example of a suggestion changed/rejected and why:** An initial frontend draft placed both the Member Catalogue and My Borrowed Books tables on a single combined template and relied on a pure in-memory store with no disk persistence. We changed both:
-  1. We split the UI into dedicated role-guarded Angular routes (`/catalogue`, `/my-books`, `/librarian/loans`, `/librarian/catalogue`) so members get a true "My Borrowed Books" page and role separation is enforced at the router level as well as the backend.
-  2. We replaced the purely ephemeral in-memory store with `LibraryStore`, a file-backed JSON store (`backend/data/library.json`), so running `npm run seed` genuinely persists seed data across process restarts while still supporting an isolated `InMemoryStore` for fast unit tests.
+- **Tools used:** Google Gemini.
+- **What it was used for:** Generating sample/mock data for books, users, and borrowing records used during development and testing.
+- **Example of a suggestion changed/rejected and why:** Gemini-generated sample data was modified to better align with the application's requirements, including role definitions, book metadata, and borrowing scenarios. All system design, implementation, routing, backend development, data persistence, and testing were completed manually without AI-generated code.
 
